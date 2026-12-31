@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f2;color:#173c36;font:16px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+header,main{width:min(1030px,94%);margin:auto}
+header,footer,.line{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:26px 0;border-bottom:1px solid #ccd8d2}
+strong{font-size:21px;letter-spacing:-.8px}
+a,button{color:#116453;font-weight:600;text-decoration:none}
+main{display:grid;grid-template-columns:255px 1fr;gap:40px;padding:40px 0}
+aside{padding-top:15px}
+small{font-size:12px;letter-spacing:1.4px;font-weight:700}
+nav{display:grid;margin:16px 0 26px;gap:5px}
+button{font:inherit;font-weight:550;background:transparent;cursor:pointer;border:0;padding:10px 13px;border-radius:9px}
+button:hover,button[aria-current=true]{background:#d6eae0}
+nav button{text-align:left}
+form{min-width:0;background:white;border:1px solid #dae2dc;border-radius:20px;padding:clamp(18px,4vw,42px);box-shadow:0 8px 32px #24453908}
+h1{font-size:32px;font-weight:600;letter-spacing:-1px;margin:0}
+h2{font-size:18px;margin:23px 0 4px}
+p{color:#546e67;font-size:14px;margin:6px 0 15px}
+label{display:block;font-size:14px;font-weight:500;flex:1;min-width:0}
+input,select{display:block;width:100%;min-width:0;font:inherit;font-size:16px;color:#143e35;border:1px solid #bfd0ca;border-radius:8px;background:#fbfcfb;padding:11px;margin:5px 0 10px}
+input:focus,select:focus{outline:2px solid #147964}
+.line{align-items:center}
+.line button{font-size:14px;padding:8px}
+footer{border-top:1px solid #e3e9e5;padding-top:20px;margin-top:24px}
+.primary,#summary{background:#104d44;color:white;padding:13px 20px;border-radius:12px}
+.primary:hover{background:#086958}
+#summary{margin-bottom:16px;padding:20px;font-size:14px}
+#summary:empty{display:none}
+#summary b{display:block;font-size:27px;font-weight:500;letter-spacing:-.7px;margin:2px 0 8px}
+#error,.warn{color:#a53d25}
+#summary .warn{color:#ffccac}
+@media(max-width:750px){main{display:block;padding:0 0 24px}nav{display:flex;gap:0;justify-content:space-between;margin:6px 0}nav button{font-size:14px;padding:9px 5px}#summary{padding:12px}#summary b{display:inline;font-size:18px;margin:0 8px}.line{gap:6px}h1{font-size:26px}aside p{margin-bottom:10px}}

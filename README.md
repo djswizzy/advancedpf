@@ -142,3 +142,27 @@ python main.py
 Theme definitions used by the Python version live in `themes/`.
 
 ![Python version sample output](sample.png)
+
+## Guided personal budget
+
+Run `just serve --no-fetch` and open http://localhost:8000/setup.html.
+Use account nicknames and positive amounts, including the amount owed on debts.
+Set gross annual income, estimated tax percentage, savings goals and optional
+spending categories. Use remaining income to calculate the annual baseline.
+Save on the monthly check-in page. The first month can be partial.
+
+Enter monthly purchases net of refunds, excluding transfers and card payments.
+Extras are included in purchases. Enter contributions once per account and
+update closing balances. Reopening a month replaces that entry on save.
+New months copy the last earlier balances. New years copy the last earlier
+annual plan. Review these before saving. Backfilling an older month does not
+rewrite later balances.
+
+The home page opens your personal plan after setup. Use /?files=1 for
+the original CSV/YAML dashboard. The two datasets are independent.
+Guided mode uses annual income and tax estimates, without importing payroll,
+holding details or historical tax filings. Account types are fixed after saving.
+The local server stores unencrypted data in .guided/plan.json and keeps the
+last saved version in .guided/previous.json. Back up this folder separately.
+Only use on a trusted Mac. The dashboard still loads third-party scripts from CDNs.
+Run `python3 scripts/test_profile_store.py` for storage checks.

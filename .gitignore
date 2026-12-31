@@ -5,3 +5,6 @@ web/data/
 node_modules/
 *.zip
 .claude/
+
+.guided/
+__pycache__/

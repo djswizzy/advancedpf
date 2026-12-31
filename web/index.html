@@ -57,6 +57,7 @@
     <script src="js/chart-budgetProgress.js"></script>
 
     <!-- Dashboard component -->
+    <script src="js/guided.js"></script>
     <script src="js/dashboard.js"></script>
 </head>
 <body>
@@ -92,6 +93,7 @@
 
         <!-- Top Right Icons -->
         <div class="top-icons absolute top-4 right-4 md:top-6 md:right-6 flex items-center gap-3 z-40">
+            <a href="/setup.html" x-bind:href="location.search.includes('personal=1') ? '/setup.html?year=' + selectedYear : '/setup.html'" :style="`color:${textColor};border:1px solid currentColor`" class="rounded-full px-4 py-2 text-sm">setup &amp; check-in</a>
             <!-- GitHub Link -->
             <a href="https://github.com/erikmlutz/advancedpf"
                target="_blank"
@@ -883,7 +885,7 @@
                 </h1>
                 <p class="text-xl font-light tracking-wider"
                    :style="`color: ${theme ? theme.classified.textSubtle : textColor};`">
-                    personal finance: simple, local.
+                    <span x-text="location.search.includes('personal=1') ? 'personal budget' : 'file dashboard'"></span>
                 </p>
             </div>
 

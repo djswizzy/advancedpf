@@ -54,7 +54,7 @@ document.addEventListener('alpine:init', () => {
         budgetData: null,
         cashSpendingData: null,
         rawData: null,
-        selectedYear: String(new Date().getFullYear()),
+        selectedYear: new URLSearchParams(location.search).get('year')?.match(/^20[0-9]{2}$/)?.[0] || String(new Date().getFullYear()),
         availableYears: [],
         dataLoadError: null,
         allThemes: {},
@@ -184,7 +184,18 @@ document.addEventListener('alpine:init', () => {
         async loadData() {
             try {
                 // Load all CSV files
-                const rawData = await cached('rawData', loadAllData);
+                const rawData = await cached('rawData', async () => {
+                    if (!new URLSearchParams(location.search).has('personal')) return loadAllData();
+                    const plan = await (await fetch('/api/plan')).json();
+                    if (!plan.revision) {
+                        location.replace('/setup.html');
+                        throw new Error('start setup first');
+                    }
+                    if (!new URLSearchParams(location.search).has('year')) {
+                        this.selectedYear = Object.keys(plan.months).sort().pop().slice(0,4);
+                    }
+                    return guidedData(plan);
+                });
                 this.rawData = rawData;
 
                 // Create data source objects (matching main.py structure)
@@ -394,10 +405,12 @@ document.addEventListener('alpine:init', () => {
                 try {
                     const [configRes, dataRes] = await Promise.allSettled([
                         cached('budgetConfig', async () => {
+                            if (rawData.budgets) return {budgets: rawData.budgets};
                             const r = await fetch(`${CONFIG.dataPaths.budgetConfig}?t=${Date.now()}`);
                             return r.ok ? jsyaml.load(await r.text()) : null;
                         }),
                         cached('budgetJson', async () => {
+                            if (rawData.projections) return rawData.projections;
                             const r = await fetch(`${CONFIG.dataPaths.budgetData}?t=${Date.now()}`);
                             return r.ok ? r.json() : null;
                         })
